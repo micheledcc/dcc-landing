@@ -6,6 +6,8 @@ export interface Card {
   title: string;
   /** Optional: omit to show the title alone */
   body?: ReactNode;
+  /** Optional detail list under the body, set off by a hairline rule */
+  points?: string[];
 }
 
 interface CardGridProps {
@@ -29,6 +31,13 @@ export function CardGrid({ cards, columns = 3, headingLevel = "h3" }: CardGridPr
           ) : null}
           <Heading className="dcc-h3">{card.title}</Heading>
           {card.body ? <div className="dcc-card__body">{card.body}</div> : null}
+          {card.points?.length ? (
+            <ul className="dcc-list dcc-card__points">
+              {card.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          ) : null}
         </div>
       ))}
     </div>

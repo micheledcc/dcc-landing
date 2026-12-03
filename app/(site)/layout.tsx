@@ -4,7 +4,7 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import "./site.css";
 
 /**
- * Layout for the public marketing routes: /, /lenders, /borrowers, /buy-side
+ * Layout for the public marketing routes: /, /lenders, /originators, /buy-side
  * and /about. The (site) folder is a route group, so it adds no URL segment
  * and leaves /dashboard, /login, /room and /view untouched.
  *

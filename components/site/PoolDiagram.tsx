@@ -1,7 +1,7 @@
 /**
- * Illustrative transaction diagram for institutional buyers, built from text
- * and CSS rules. Three generic originators feed a pool; the pool supports
- * proposed notes; bitcoin collateral sits under the loans. The numbers match
+ * Transaction diagram for institutional buyers, built from text and CSS rules.
+ * Three generic originators feed a pool; the pool supports the notes; bitcoin
+ * collateral sits under the loans. The numbers match
  * the ordered list on the page, which is the text equivalent, so the figure
  * itself is hidden from assistive technology. Stacks vertically under 900px.
  */
@@ -32,8 +32,8 @@ export function PoolDiagram() {
         <span className="dcc-num">2</span>
         <span className="dcc-arrow" />
       </div>
-      <div className="dcc-flow__box dcc-flow__box--proposed dcc-pool__notes">
-        <strong>Proposed notes</strong>
+      <div className="dcc-flow__box dcc-pool__notes">
+        <strong>Notes</strong>
         <span>Backed by the pool</span>
       </div>
       <div className="dcc-flow__arrow dcc-pool__a3">

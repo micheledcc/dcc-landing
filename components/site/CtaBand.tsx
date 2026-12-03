@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { CONTACT_EMAIL, mailto } from "@/lib/site";
+import { EmailButton } from "./EmailButton";
 import { Kicker } from "./Section";
 
 interface CtaBandProps {
@@ -28,10 +28,9 @@ export function CtaBand({ id, kicker, title, children, action, subject }: CtaBan
           <p className="dcc-band__text">{children}</p>
         </div>
         <div className="dcc-band__action">
-          <a href={mailto(subject)} className="dcc-btn dcc-btn--on-dark">
-            {action} <span aria-hidden="true">&rarr;</span>
-          </a>
-          <p className="dcc-band__email">{CONTACT_EMAIL}</p>
+          <EmailButton subject={subject} variant="on-dark" arrow>
+            {action}
+          </EmailButton>
         </div>
       </div>
     </section>

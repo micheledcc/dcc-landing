@@ -2,8 +2,8 @@
  * Shared constants for the public DCC site: routes, navigation and contact.
  * Vocabulary used across the site:
  *   Lenders              = providers of warehouse credit
- *   Borrowers            = loan originators DCC would buy loans from
- *   Institutional Buyers = buyers of the proposed notes
+ *   Originators          = firms that make Bitcoin-backed loans, which DCC buys
+ *   Institutional Buyers = buyers of the notes backed by pooled loans
  */
 
 export const CONTACT_EMAIL = "contact@digitalcollateralcorporation.com";
@@ -33,10 +33,10 @@ export const AUDIENCE_ROUTES: SiteRoute[] = [
     description: "Deploy capital at scale across loans from many originators, through one facility.",
   },
   {
-    href: "/borrowers",
-    label: "Borrowers",
-    audience: "Loan originators",
-    description: "Explore a capital markets path for the loans you originate.",
+    href: "/originators",
+    label: "Originators",
+    audience: "Firms lending against bitcoin",
+    description: "Sell eligible loans to DCC and free your balance sheet to keep lending.",
   },
   {
     href: "/buy-side",
@@ -64,7 +64,7 @@ export const LEGAL_NOTICE =
 
 export const CTA = {
   lenders: { label: "Discuss warehouse credit", subject: "DCC lender inquiry" },
-  borrowers: { label: "Discuss your loan portfolio", subject: "DCC borrowing inquiry" },
+  originators: { label: "Discuss selling your loans", subject: "DCC originator inquiry" },
   buySide: { label: "Request an institutional briefing", subject: "DCC institutional briefing" },
   general: { label: "Get in touch", subject: undefined },
 } as const;

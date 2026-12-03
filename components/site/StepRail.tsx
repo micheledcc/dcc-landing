@@ -7,8 +7,6 @@ export interface HandoffStep {
   body?: string;
   /** What is shared or what the stage is subject to */
   footnote?: string;
-  /** Draws the card with a dashed rule to mark a possible, not agreed, stage */
-  proposed?: boolean;
 }
 
 interface StepRailProps {
@@ -32,7 +30,7 @@ export function StepRail({ steps, label }: StepRailProps) {
               <span className="dcc-arrow" />
             </li>
           ) : null}
-          <li className={step.proposed ? "dcc-step dcc-step--proposed" : "dcc-step"}>
+          <li className="dcc-step">
             <div className="dcc-step__head">
               <span className="dcc-num">0{index + 1}</span>
               <span className="dcc-mono">{step.actor}</span>

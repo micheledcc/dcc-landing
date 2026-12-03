@@ -33,19 +33,14 @@ export function Section({ id, tone = "default", children }: SectionProps) {
 interface SectionHeaderProps {
   kicker: string;
   title: string;
-  /** Optional short paragraph set to the right of the headline on desktop */
-  aside?: ReactNode;
 }
 
-/** Kicker and Spectral headline, optionally with a narrow lede to the right. */
-export function SectionHeader({ kicker, title, aside }: SectionHeaderProps) {
+/** Kicker and Spectral headline that open a section. */
+export function SectionHeader({ kicker, title }: SectionHeaderProps) {
   return (
-    <div className={aside ? "dcc-section-header dcc-section-header--split" : "dcc-section-header"}>
-      <div>
-        <Kicker>{kicker}</Kicker>
-        <h2 className="dcc-h2">{keepHyphenated(title)}</h2>
-      </div>
-      {aside ? <p className="dcc-section-header__aside">{aside}</p> : null}
+    <div className="dcc-section-header">
+      <Kicker>{kicker}</Kicker>
+      <h2 className="dcc-h2">{keepHyphenated(title)}</h2>
     </div>
   );
 }

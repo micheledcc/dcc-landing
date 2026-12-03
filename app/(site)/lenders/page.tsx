@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { ButtonLink } from "@/components/site/Button";
 import { CardGrid } from "@/components/site/CardGrid";
 import { CtaBand } from "@/components/site/CtaBand";
+import { EmailButton } from "@/components/site/EmailButton";
 import { Hero, HeroAction } from "@/components/site/Hero";
 import { RuledPanel } from "@/components/site/RuledPanel";
 import { Section, SectionHeader } from "@/components/site/Section";
-import { CTA, mailto } from "@/lib/site";
+import { CTA } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Lenders | Digital Collateral Corporation",
@@ -45,8 +45,8 @@ export default function LendersPage() {
           Deploy capital at scale into Bitcoin-backed loans from many originators, without building
           a relationship with each one.
         </p>
-        <HeroAction note="Starts a general conversation by email.">
-          <ButtonLink href={mailto(CTA.lenders.subject)}>{CTA.lenders.label}</ButtonLink>
+        <HeroAction>
+          <EmailButton subject={CTA.lenders.subject}>{CTA.lenders.label}</EmailButton>
         </HeroAction>
       </Hero>
 
@@ -54,15 +54,30 @@ export default function LendersPage() {
         <SectionHeader
           kicker="01 &mdash; The standard"
           title="Every loan in the facility is written to one standard."
-          aside="Detail on each is shared in conversation."
         />
         <CardGrid
           columns={4}
           cards={[
-            { marker: "01", title: "Eligibility" },
-            { marker: "02", title: "Collateral and custody" },
-            { marker: "03", title: "Servicing" },
-            { marker: "04", title: "Reporting" },
+            {
+              marker: "01",
+              title: "Eligibility",
+              body: "Requirements for loan terms, loan-to-value and borrower checks that every loan must meet to enter the facility.",
+            },
+            {
+              marker: "02",
+              title: "Collateral and custody",
+              body: "Requirements for where the bitcoin securing each loan is held, who controls it and how it is verified.",
+            },
+            {
+              marker: "03",
+              title: "Servicing",
+              body: "Requirements for collecting payments, monitoring loan-to-value and handling margin calls and liquidations.",
+            },
+            {
+              marker: "04",
+              title: "Reporting",
+              body: "Loan-level data in one format, across every originator in the facility.",
+            },
           ]}
         />
       </Section>
